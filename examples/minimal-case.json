@@ -1,0 +1,9 @@
+{
+  "case_id": "synthetic-minimal-example",
+  "output_contract": {
+    "formats": ["svg", "png", "pdf"],
+    "editable_svg": true,
+    "basename": "mechanism",
+    "preserve_nested": {"example": true}
+  }
+}

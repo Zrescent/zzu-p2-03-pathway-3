@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "title": "Minimal synthetic A/B/C pathway",
+  "synthetic": true,
+  "sources": [
+    {"id": "src-example", "citation": "Synthetic minimal example, not published evidence", "kind": "other"}
+  ],
+  "compartments": [
+    {"id": "cytosol", "label": "Cytosol", "x": 70, "y": 150, "width": 800, "height": 390},
+    {"id": "nucleus", "label": "Nucleus", "x": 920, "y": 150, "width": 390, "height": 390}
+  ],
+  "entities": [
+    {"id": "A-protein", "name": "A", "kind": "protein", "synonyms": ["A synonym"], "species": "Synthetic species", "compartment": "cytosol", "x": 250, "y": 330, "evidence": [{"source_id": "src-example", "locator": "Synthetic section S0, entity A", "quote": "A is a synthetic cytosolic protein"}]},
+    {"id": "B-protein", "name": "B", "kind": "protein", "synonyms": [], "species": "Synthetic species", "compartment": "cytosol", "x": 650, "y": 330, "evidence": [{"source_id": "src-example", "locator": "Synthetic section S0, entity B", "quote": "B is a synthetic cytosolic protein"}]},
+    {"id": "C-protein", "name": "C", "kind": "protein", "synonyms": [], "species": "Synthetic species", "compartment": "nucleus", "x": 1110, "y": 330, "evidence": [{"source_id": "src-example", "locator": "Synthetic section S0, entity C", "quote": "C is a synthetic nuclear protein"}]}
+  ],
+  "relations": [
+    {"id": "r-activation", "source": "A-protein", "target": "B-protein", "type": "activation", "evidence": [{"source_id": "src-example", "locator": "Synthetic section S1", "quote": "A activates B in this synthetic example"}]},
+    {"id": "r-modification", "source": "B-protein", "target": "C-protein", "type": "modification", "label": "M", "evidence": [{"source_id": "src-example", "locator": "Synthetic section S2", "quote": "B applies abstract modification M to C"}]},
+    {"id": "r-transport", "source": "C-protein", "target": "A-protein", "type": "transport", "feedback": true, "evidence": [{"source_id": "src-example", "locator": "Synthetic section S3", "quote": "C transports from nucleus to cytosol and closes the synthetic loop"}]}
+  ],
+  "canvas": {"width": 1400, "height": 900, "png_scale": 2},
+  "notes": ["Synthetic example only."],
+  "limitations": [],
+  "uncertainties": [],
+  "changes": [{"id": "example-initial", "type": "initial_extraction", "reason": "Minimal invocation example"}]
+}
